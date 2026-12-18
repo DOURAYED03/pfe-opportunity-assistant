@@ -47,19 +47,18 @@ cp .env.example .env
 docker compose up --build
 ```
 
-## CI/CD
+## Continuous integration
 
-GitHub Actions runs on pull requests targeting `main`, pushes to `main`, and manual dispatch:
+GitHub Actions runs on pushes to branches, pull requests targeting `main`, and manual dispatch. It:
 
 1. Installs Python dependencies.
 2. Runs Ruff lint and formatting checks.
 3. Runs the pytest suite.
-4. Builds the Docker image.
-5. On pushes to `main` only, publishes the image to GitHub Container Registry (GHCR), tagged `latest` and with the commit SHA.
+4. Builds the Docker image to validate the container configuration, without publishing it.
 
-The workflow uses GitHub's automatically provided `GITHUB_TOKEN`; no Groq secret is needed to run tests or build the image. A deployment to a VPS or hosting provider is a separate final CD step and requires choosing the target and configuring deployment credentials as GitHub Actions secrets.
+This repository currently uses **CI only**. There is no automatic deployment, no image publishing to GHCR, and no deployment credentials are required. The workflow does not need the Groq API key because the tests and Docker build do not call Groq.
 
 ## Secrets
 
 - Local development: put `GROQ_API_KEY` in `.env`.
-- GitHub: add `GROQ_API_KEY` under **Settings → Secrets and variables → Actions** when workflows need to call Groq. Do not put the key in source code, workflow YAML, Docker build arguments, or frontend environment variables.
+- If a future workflow needs to call Groq, add `GROQ_API_KEY` under **Settings → Secrets and variables → Actions**. Do not put the key in source code, workflow YAML, Docker build arguments, or frontend environment variables.
