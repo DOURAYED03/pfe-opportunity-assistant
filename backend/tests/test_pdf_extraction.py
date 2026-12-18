@@ -18,7 +18,13 @@ def create_pdf(text: str) -> bytes:
 def test_extract_cv_text_from_pdf() -> None:
     response = client.post(
         "/api/v1/cv/extract",
-        files={"file": ("resume.pdf", create_pdf("Python FastAPI machine learning"), "application/pdf")},
+        files={
+            "file": (
+                "resume.pdf",
+                create_pdf("Python FastAPI machine learning"),
+                "application/pdf",
+            )
+        },
     )
 
     assert response.status_code == 200
