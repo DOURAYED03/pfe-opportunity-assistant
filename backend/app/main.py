@@ -1,10 +1,15 @@
 from fastapi import FastAPI
 
+from app.routers.cv import router as cv_router
+
 app = FastAPI(
     title="PFE Opportunity Assistant API",
     description="AI-assisted discovery and matching of final-year internship opportunities.",
     version="0.1.0",
 )
+
+
+app.include_router(cv_router)
 
 
 @app.get("/", tags=["status"])
