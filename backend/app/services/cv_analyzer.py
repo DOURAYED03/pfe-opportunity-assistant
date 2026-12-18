@@ -15,6 +15,10 @@ class CVAnalysisNotConfiguredError(CVAnalysisError):
     """Raised when the Groq API key has not been configured."""
 
 
+class CVTextTooLongError(CVAnalysisError):
+    """Raised when extracted CV text exceeds the safe model input limit."""
+
+
 SYSTEM_PROMPT = """You are an expert CV analyst helping engineering students prepare for
 final-year project (PFE) internships. Extract only facts explicitly supported by the CV.
 Never invent names, dates, qualifications, skills, employers, or achievements. If a field
@@ -33,7 +37,7 @@ async def analyze_cv_text(text: str) -> CVProfile:
     if not cleaned_text:
         raise CVAnalysisError("The CV contains no text to analyze.")
     if len(cleaned_text) > MAX_CV_TEXT_CHARS:
-        raise CVAnalysisError(
+        raise CVTextTooLongError(
             f"The extracted CV text exceeds the {MAX_CV_TEXT_CHARS:,}-character limit."
         )
 
