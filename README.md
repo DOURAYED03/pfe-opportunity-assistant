@@ -4,7 +4,7 @@ An AI-assisted platform to discover, evaluate, and prepare applications for fina
 
 ## Current status
 
-The initial FastAPI service is available with health endpoints. Opportunity collection, CV parsing, semantic matching, and application drafting will be added incrementally.
+The FastAPI service provides health endpoints and an initial CV PDF text-extraction endpoint. Opportunity collection, AI profile analysis, semantic matching, and application drafting will be added incrementally.
 
 ## Technology
 
@@ -27,7 +27,8 @@ uvicorn app.main:app --app-dir backend --reload
 ```
 
 API documentation: http://127.0.0.1:8000/docs  
-Health check: http://127.0.0.1:8000/health
+Health check: http://127.0.0.1:8000/health  
+CV text extraction: `POST /api/v1/cv/extract` (multipart form field: `file`; PDF only, maximum 10 MB). Files are processed in memory and are not saved. Scanned/image-only PDFs are not supported until OCR is added.
 
 Set `GROQ_API_KEY` in the local `.env` file when Groq-powered features are introduced. Never commit `.env` or expose the key in frontend code.
 
