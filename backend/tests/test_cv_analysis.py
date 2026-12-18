@@ -46,9 +46,7 @@ def test_analyze_cv_returns_structured_profile(monkeypatch) -> None:
 
 
 def test_analyze_cv_returns_503_when_groq_is_not_configured(monkeypatch) -> None:
-    analyze_mock = AsyncMock(
-        side_effect=CVAnalysisNotConfiguredError("Groq is not configured.")
-    )
+    analyze_mock = AsyncMock(side_effect=CVAnalysisNotConfiguredError("Groq is not configured."))
     monkeypatch.setattr("app.routers.cv.analyze_cv_text", analyze_mock)
 
     response = client.post(
@@ -73,3 +71,4 @@ def test_analyze_cv_rejects_non_pdf_filename() -> None:
     )
 
     assert response.status_code == 415
+)
